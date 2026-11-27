@@ -1,10 +1,19 @@
 # Haystack Game
 
-Haystack is a desktop and browser game that explores what happens when a game
-can charge tiny amounts for actions and pay prizes back as **Cashu ecash**.
-Players explore a shared world and use an axe, a hoe, or a pickaxe to clear
-terrain. The client sends what the player wants to do; the server decides what
-happens and sends back the result.
+Haystack is a **needle-in-a-haystack game** for desktop and browser. Explore a
+shared, procedurally generated map, chop trees, clear grass, and break rocks as
+you hunt for hidden **Cashu ecash** prizes. Each tile gets one shot at a prize
+when it's first cleared with a paid tool action. Most tiles pay nothing; others
+can return the cost of the action or pay out a larger prize, up to a rare
+100,000-msat jackpot (100 sats).
+
+The map spans **4,294,967,296 × 4,294,967,296 tiles** (2⁶⁴ addressable tiles).
+Terrain is generated as needed in 16 × 16 tile chunks.
+
+A public 256-bit world seed determines the terrain. The server combines that
+seed with its own secret 256-bit prize seed and each tile's coordinates to
+work out whether the tile holds a prize and which tier it belongs to. The
+client can generate the map, but the map alone doesn't reveal the prizes.
 
 **Experimental: use test funds and disposable recovery phrases only.** The game
 server runs locally by default; the browser client is not configured for a
